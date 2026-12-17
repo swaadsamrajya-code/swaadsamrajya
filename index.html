@@ -27,7 +27,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -238,7 +237,6 @@
     }
 
     .section-heading { text-align: center; margin-bottom: 40px; }
-
     .section-heading .eyebrow { margin-bottom: 9px; }
 
     .section-heading h2 {
@@ -408,6 +406,32 @@
 
     .add-button:hover { background: #78243a; }
 
+    /* Coming Soon Products */
+    .coming-soon-tag {
+      background: #8a642e;
+      color: #fff4d8;
+    }
+
+    .coming-soon-card {
+      opacity: .96;
+    }
+
+    .coming-soon-card .product-image {
+      background: linear-gradient(145deg,#e6d5b8,#f7eedc);
+    }
+
+    .coming-soon-label {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 13px;
+      border: 1px solid #c9a96d;
+      color: #79551f;
+      background: #fbf2df;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
     .story {
       background: var(--wine);
       color: white;
@@ -480,7 +504,7 @@
     .footer p { font-size: 11px; margin-top: 8px; }
     .footer .copyright { margin-top: 25px; color: #9d887b; font-size: 10px; }
 
-    /* Shopping cart */
+    /* Shopping Cart */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -525,6 +549,8 @@
     .cart-item h4 { color: var(--wine); font-size: 13px; }
     .cart-item p { color: var(--muted); font-size: 11px; margin-top: 5px; }
     .cart-item button { background: none; border: 0; color: #a33b43; font-size: 11px; }
+    .quantity-controls { display:flex; align-items:center; gap:12px; margin-top:9px; color:var(--wine); }
+    .quantity-controls button { width:25px; height:25px; border:1px solid #d9c9ad; background:#fff; color:var(--wine); font-size:17px; border-radius:3px; }
 
     .cart-total {
       display: flex;
@@ -546,6 +572,54 @@
       color: #6d5948;
       line-height: 1.6;
     }
+
+    .cart-shipping { margin-top: 20px; }
+
+    .cart-shipping label {
+      display: block;
+      margin: 18px 0 7px;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cart-shipping input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9c9ad;
+      background: white;
+      color: var(--ink);
+      border-radius: 3px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .shipping-button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      background: var(--wine);
+      color: var(--gold-light);
+      border: 1px solid var(--wine);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .shipping-button:disabled { opacity: .6; cursor: wait; }
+    .shipping-status { margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    .shipping-result {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f0e5d2;
+      color: var(--wine);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .grand-total { border-top: 1px solid #e0d2bb; padding-top: 14px; }
 
     @media(max-width:850px) {
       .nav { gap: 14px; }
@@ -665,25 +739,22 @@
       </div>
 
       <div class="categories">
-        <a class="category" href="#products" onclick="filterProducts('powder')">
+        <a class="category" href="#products" onclick="filterProducts('turmeric')">
+          <div class="category-icon">🌼</div>
+          <h3>Haldi Powder</h3>
+          <p>100 g & 250 g</p>
+        </a>
+
+        <a class="category" href="#products" onclick="filterProducts('chilli')">
           <div class="category-icon">🌶️</div>
-          <h3>Powder Spices</h3>
-          <p>THE ESSENTIALS</p>
+          <h3>Mirchi Powder</h3>
+          <p>100 g & 250 g</p>
         </a>
-        <a class="category" href="#products" onclick="filterProducts('whole')">
+
+        <a class="category" href="#products" onclick="filterProducts('coriander')">
           <div class="category-icon">🌿</div>
-          <h3>Whole Spices</h3>
-          <p>PURE AROMA</p>
-        </a>
-        <a class="category" href="#products" onclick="filterProducts('blend')">
-          <div class="category-icon">🥘</div>
-          <h3>Masala Blends</h3>
-          <p>THE PERFECT MIX</p>
-        </a>
-        <a class="category" href="#products" onclick="filterProducts('all')">
-          <div class="category-icon">👑</div>
-          <h3>All Products</h3>
-          <p>EXPLORE EVERYTHING</p>
+          <h3>Dhania Powder</h3>
+          <p>100 g & 250 g</p>
         </a>
       </div>
     </section>
@@ -699,9 +770,10 @@
 
         <div class="filter-row">
           <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
-          <button class="filter-btn" onclick="filterProducts('powder',this)">Powder Spices</button>
-          <button class="filter-btn" onclick="filterProducts('whole',this)">Whole Spices</button>
-          <button class="filter-btn" onclick="filterProducts('blend',this)">Masala Blends</button>
+          <button class="filter-btn" onclick="filterProducts('turmeric',this)">Haldi</button>
+          <button class="filter-btn" onclick="filterProducts('chilli',this)">Mirchi</button>
+          <button class="filter-btn" onclick="filterProducts('coriander',this)">Dhania</button>
+          <button class="filter-btn" onclick="filterProducts('upcoming',this)">Coming Soon</button>
         </div>
 
         <div class="product-grid" id="product-grid"></div>
@@ -767,232 +839,701 @@
           <span>Subtotal</span>
           <span id="cart-total">₹0</span>
         </div>
-        <div class="cart-note">
-          This is a preview cart. Online ordering and payment
-          will be activated after the store details and payment
-          system are configured.
+
+        <div class="cart-shipping">
+          <div class="cart-total">
+            <span>Total product weight</span>
+            <span id="cart-weight">0 g</span>
+          </div>
+
+          <label for="delivery-pin">Delivery PIN code</label>
+          <input id="delivery-pin" type="text" inputmode="numeric" maxlength="6"
+                 placeholder="Enter 6-digit PIN code" autocomplete="postal-code">
+
+          <button class="shipping-button" id="shipping-button" onclick="calculateShipping()">
+            CALCULATE SHIPPING
+          </button>
+
+          <p id="shipping-status" class="shipping-status" aria-live="polite">
+            Add products and enter your delivery PIN to calculate shipping.
+          </p>
+
+          <div id="shipping-result" class="shipping-result" style="display:none"></div>
+
+          <div class="cart-total grand-total">
+            <span>Estimated total</span>
+            <span id="grand-total">—</span>
+          </div>
+
+          <div class="cart-note">
+            Prepaid orders only. Shipping is an estimate based on product weight.
+            Final courier charges may change after packing weight and parcel dimensions
+            are confirmed. Online payment is not connected yet.
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // DEMO PRODUCTS: actual names, pack sizes and prices will be updated later.
+    // 6 Active Products + 5 Coming Soon Products
+
     const products = [
       {
         id: 1,
-        name: "Red Chilli Powder",
-        hindi: "लाल मिर्च पाउडर",
-        category: "powder",
-        description: "A bold and vibrant addition to your cooking.",
-        price: 149,
+        name: "Turmeric Powder",
+        hindi: "हल्दी पाउडर",
+        category: "turmeric",
+        description: "A golden touch for everyday recipes.",
+        price: 100,
+        weightGrams: 100,
         weight: "100 g",
-        emoji: "🌶️",
-        tag: "DEMO"
+        emoji: "🌼",
+        tag: "100 G"
       },
       {
         id: 2,
         name: "Turmeric Powder",
         hindi: "हल्दी पाउडर",
-        category: "powder",
+        category: "turmeric",
         description: "A golden touch for everyday recipes.",
-        price: 129,
-        weight: "100 g",
+        price: 200,
+        weightGrams: 250,
+        weight: "250 g",
         emoji: "🌼",
-        tag: "DEMO"
+        tag: "250 G"
       },
       {
         id: 3,
-        name: "Coriander Powder",
-        hindi: "धनिया पाउडर",
-        category: "powder",
-        description: "A familiar flavour for Indian kitchens.",
-        price: 119,
+        name: "Red Chilli Powder",
+        hindi: "मिर्ची पाउडर",
+        category: "chilli",
+        description: "A bold and vibrant addition to your cooking.",
+        price: 100,
+        weightGrams: 100,
         weight: "100 g",
-        emoji: "🌿",
-        tag: "DEMO"
+        emoji: "🌶️",
+        tag: "100 G"
       },
       {
         id: 4,
-        name: "Garam Masala",
-        hindi: "गरम मसाला",
-        category: "blend",
-        description: "A warming blend for rich, flavourful dishes.",
-        price: 179,
-        weight: "100 g",
-        emoji: "🥘",
-        tag: "DEMO"
+        name: "Red Chilli Powder",
+        hindi: "मिर्ची पाउडर",
+        category: "chilli",
+        description: "A bold and vibrant addition to your cooking.",
+        price: 200,
+        weightGrams: 250,
+        weight: "250 g",
+        emoji: "🌶️",
+        tag: "250 G"
       },
       {
         id: 5,
-        name: "Cumin Seeds",
-        hindi: "साबुत जीरा",
-        category: "whole",
-        description: "Aromatic whole spice for everyday cooking.",
-        price: 99,
+        name: "Coriander Powder",
+        hindi: "धनिया पाउडर",
+        category: "coriander",
+        description: "A familiar flavour for Indian kitchens.",
+        price: 80,
+        weightGrams: 100,
         weight: "100 g",
-        emoji: "🌱",
-        tag: "DEMO"
+        emoji: "🌿",
+        tag: "100 G"
       },
       {
         id: 6,
-        name: "Black Pepper",
-        hindi: "काली मिर्च",
-        category: "whole",
-        description: "A distinctive spice with a bold character.",
-        price: 199,
-        weight: "100 g",
-        emoji: "⚫",
-        tag: "DEMO"
+        name: "Coriander Powder",
+        hindi: "धनिया पाउडर",
+        category: "coriander",
+        description: "A familiar flavour for Indian kitchens.",
+        price: 180,
+        weightGrams: 250,
+        weight: "250 g",
+        emoji: "🌿",
+        tag: "250 G"
       },
+
+      // Coming Soon Products
+      // इन products में price, weight और cart functionality नहीं है।
+
       {
         id: 7,
-        name: "Kitchen King Masala",
-        hindi: "किचन किंग मसाला",
-        category: "blend",
-        description: "A versatile blend for a variety of dishes.",
-        price: 169,
-        weight: "100 g",
-        emoji: "👑",
-        tag: "DEMO"
+        name: "Garam Masala",
+        hindi: "गरम मसाला",
+        category: "upcoming",
+        description: "A fragrant blend of traditional Indian spices.",
+        emoji: "🫚",
+        tag: "COMING SOON",
+        comingSoon: true
       },
       {
         id: 8,
-        name: "Kashmiri Chilli",
-        hindi: "कश्मीरी मिर्च",
-        category: "powder",
-        description: "A beautiful colour for your favourite recipes.",
-        price: 159,
-        weight: "100 g",
-        emoji: "🌶️",
-        tag: "DEMO"
+        name: "Khada Masala",
+        hindi: "खड़ा मसाला",
+        category: "upcoming",
+        description: "Whole spices to bring depth and aroma to your cooking.",
+        emoji: "🌿",
+        tag: "COMING SOON",
+        comingSoon: true
+      },
+      {
+        id: 9,
+        name: "Chaat Masala",
+        hindi: "चाट मसाला",
+        category: "upcoming",
+        description: "A tangy spice blend for your favourite snacks.",
+        emoji: "🍋",
+        tag: "COMING SOON",
+        comingSoon: true
+      },
+      {
+        id: 10,
+        name: "Pav Bhaji Masala",
+        hindi: "पाव भाजी मसाला",
+        category: "upcoming",
+        description: "A flavourful blend for Mumbai-style pav bhaji.",
+        emoji: "🍲",
+        tag: "COMING SOON",
+        comingSoon: true
+      },
+      {
+        id: 11,
+        name: "Sabzi Masala",
+        hindi: "सब्जी मसाला",
+        category: "upcoming",
+        description: "An everyday blend made for delicious Indian sabzi.",
+        emoji: "🥘",
+        tag: "COMING SOON",
+        comingSoon: true
       }
     ];
 
+    // Existing Shiprocket Worker URL
+    const SHIPPING_WORKER_URL =
+      "https://lingering-shape-bfa8.swaadsamrajya.workers.dev/quote";
+
     let cart = [];
     let currentFilter = "all";
+    let lastShippingQuote = null;
 
     const money = amount =>
-      "₹" + amount.toLocaleString("en-IN");
+      "₹" + Number(amount).toLocaleString("en-IN");
+
+
+    // Render Products
 
     function renderProducts() {
       const grid = document.getElementById("product-grid");
 
       const visibleProducts = products.filter(product =>
-        currentFilter === "all" || product.category === currentFilter
+        currentFilter === "all" ||
+        product.category === currentFilter
       );
 
-      grid.innerHTML = visibleProducts.map(product => `
-        <article class="product-card">
-          <div class="product-image">
-            <span class="product-tag">${product.tag}</span>
-            <div class="product-placeholder">${product.emoji}</div>
-          </div>
-          <div class="product-info">
-            <div class="product-category">${product.category} spices</div>
-            <h3>${product.name}</h3>
-            <p>${product.hindi}<br>${product.description}</p>
-            <div class="product-bottom">
-              <div>
-                <div class="price">${money(product.price)}</div>
-                <small style="color:#8c7b69">${product.weight}</small>
+      grid.innerHTML = visibleProducts.map(product => {
+
+        // Coming Soon Product Card
+        if (product.comingSoon) {
+          return `
+            <article class="product-card coming-soon-card">
+
+              <div class="product-image">
+                <span class="product-tag coming-soon-tag">
+                  ${product.tag}
+                </span>
+
+                <div class="product-placeholder">
+                  ${product.emoji}
+                </div>
               </div>
-              <button class="add-button" onclick="addToCart(${product.id})">
-                ADD TO BAG +
-              </button>
+
+              <div class="product-info">
+
+                <div class="product-category">
+                  UPCOMING SPICE
+                </div>
+
+                <h3>${product.hindi}</h3>
+
+                <p>${product.description}</p>
+
+                <div class="coming-soon-label">
+                  COMING SOON
+                </div>
+
+              </div>
+            </article>
+          `;
+        }
+
+        // Active Product Card
+        return `
+          <article class="product-card">
+
+            <div class="product-image">
+
+              <span class="product-tag">
+                ${product.tag}
+              </span>
+
+              <div class="product-placeholder">
+                ${product.emoji}
+              </div>
+
             </div>
-          </div>
-        </article>
-      `).join("");
+
+            <div class="product-info">
+
+              <div class="product-category">
+                PURE POWDER SPICE
+              </div>
+
+              <h3>${product.hindi}</h3>
+
+              <p>${product.description}</p>
+
+              <div class="product-bottom">
+
+                <div>
+                  <div class="price">
+                    ${money(product.price)}
+                  </div>
+
+                  <small style="color:#8c7b69">
+                    ${product.weight}
+                  </small>
+                </div>
+
+                <button class="add-button"
+                  onclick="addToCart(${product.id})">
+                  ADD TO BAG +
+                </button>
+
+              </div>
+
+            </div>
+          </article>
+        `;
+
+      }).join("");
     }
 
+
+    // Product Filters
+
     function filterProducts(category, button) {
+
       currentFilter = category;
+
       renderProducts();
 
       document.querySelectorAll(".filter-btn").forEach(btn =>
         btn.classList.remove("active")
       );
 
-      if (button) button.classList.add("active");
-      else {
+      if (button) {
+        button.classList.add("active");
+      } else {
+
         document.querySelectorAll(".filter-btn").forEach(btn => {
-          if (btn.textContent.toLowerCase().includes(category)) {
+
+          const label = btn.textContent.toLowerCase();
+
+          if (
+            (category === "all" && label.includes("all")) ||
+            (category === "turmeric" && label.includes("haldi")) ||
+            (category === "chilli" && label.includes("mirchi")) ||
+            (category === "coriander" && label.includes("dhania")) ||
+            (category === "upcoming" && label.includes("coming soon"))
+          ) {
             btn.classList.add("active");
           }
+
         });
       }
     }
 
+
+    // Add To Cart
+
     function addToCart(id) {
+
       const product = products.find(item => item.id === id);
+
+      // Coming Soon products cannot be added
+      if (!product || product.comingSoon) return;
+
       const existing = cart.find(item => item.id === id);
 
-      if (existing) existing.quantity++;
-      else cart.push({...product, quantity: 1});
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({...product, quantity: 1});
+      }
+
+      lastShippingQuote = null;
 
       updateCart();
     }
+
+
+    // Remove From Cart
 
     function removeFromCart(id) {
+
       cart = cart.filter(item => item.id !== id);
+
+      lastShippingQuote = null;
+
       updateCart();
     }
 
+
+    // Change Quantity
+
+    function changeQuantity(id, delta) {
+
+      const item = cart.find(product => product.id === id);
+
+      if (!item) return;
+
+      item.quantity += delta;
+
+      if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+      }
+
+      lastShippingQuote = null;
+
+      updateCart();
+    }
+
+
+    // Calculate Total Product Weight
+
+    function getCartWeightGrams() {
+
+      return cart.reduce(
+        (sum, item) => sum + item.weightGrams * item.quantity,
+        0
+      );
+    }
+
+
+    // Update Shopping Cart
+
     function updateCart() {
-      const count = cart.reduce((sum,item) => sum + item.quantity, 0);
-      const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+
+      const count = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      const totalWeight = getCartWeightGrams();
 
       document.getElementById("cart-count").textContent = count;
-      document.getElementById("cart-total").textContent = money(total);
+
+      document.getElementById("cart-total").textContent =
+        money(total);
+
+      document.getElementById("cart-weight").textContent =
+        totalWeight >= 1000
+          ? (totalWeight / 1000).toFixed(2).replace(/\.?0+$/, "") + " kg"
+          : totalWeight + " g";
 
       const items = document.getElementById("cart-items");
+
       const summary = document.getElementById("cart-summary");
 
+
+      // Empty Cart
+
       if (cart.length === 0) {
+
         items.innerHTML = `
           <div class="empty-cart">
+
             <span>🛍️</span>
+
             Your shopping bag is empty.
-            <p style="margin-top:8px">Explore our collection and add your favourites.</p>
+
+            <p style="margin-top:8px">
+              Explore our collection and add your favourites.
+            </p>
+
           </div>
         `;
+
         summary.style.display = "none";
+
+        document.getElementById("shipping-result").style.display =
+          "none";
+
+        document.getElementById("shipping-status").textContent =
+          "Add products and enter your delivery PIN to calculate shipping.";
+
+        document.getElementById("grand-total").textContent = "—";
+
         return;
       }
+
+
+      // Cart With Products
 
       summary.style.display = "block";
 
       items.innerHTML = cart.map(item => `
         <div class="cart-item">
+
           <div>
-            <h4>${item.name}</h4>
-            <p>${item.weight} · Quantity: ${item.quantity}</p>
-            <p>${money(item.price * item.quantity)}</p>
+
+            <h4>
+              ${item.hindi} · ${item.weight}
+            </h4>
+
+            <p>
+              ${money(item.price)} each
+            </p>
+
+            <p>
+              Quantity: ${item.quantity}
+              · Line total: ${money(item.price * item.quantity)}
+            </p>
+
+            <div class="quantity-controls">
+
+              <button
+                aria-label="Decrease quantity"
+                onclick="changeQuantity(${item.id},-1)">
+                −
+              </button>
+
+              <span>${item.quantity}</span>
+
+              <button
+                aria-label="Increase quantity"
+                onclick="changeQuantity(${item.id},1)">
+                +
+              </button>
+
+            </div>
+
           </div>
-          <button onclick="removeFromCart(${item.id})">REMOVE</button>
+
+          <button onclick="removeFromCart(${item.id})">
+            REMOVE
+          </button>
+
         </div>
       `).join("");
+
+
+      document.getElementById("shipping-result").style.display =
+        "none";
+
+      document.getElementById("shipping-status").textContent =
+        "Enter the delivery PIN and calculate shipping. Product weight is calculated from the cart.";
+
+      document.getElementById("grand-total").textContent = "—";
     }
 
+
+    // Shiprocket Shipping Quote
+
+    async function calculateShipping() {
+
+      if (!cart.length) {
+        alert("Please add a product to your cart first.");
+        return;
+      }
+
+      const pin =
+        document.getElementById("delivery-pin").value.trim();
+
+      if (!/^\d{6}$/.test(pin)) {
+
+        document.getElementById("shipping-status").textContent =
+          "Please enter a valid 6-digit delivery PIN code.";
+
+        return;
+      }
+
+      const weightGrams = getCartWeightGrams();
+
+      const button =
+        document.getElementById("shipping-button");
+
+      const status =
+        document.getElementById("shipping-status");
+
+      const resultBox =
+        document.getElementById("shipping-result");
+
+      button.disabled = true;
+      button.textContent = "CALCULATING...";
+
+      resultBox.style.display = "none";
+
+      status.textContent =
+        "Getting a prepaid courier quote from Shiprocket...";
+
+      try {
+
+        const response = await fetch(SHIPPING_WORKER_URL, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            destinationPIN: pin,
+            weightGrams: weightGrams
+          })
+
+        });
+
+        const payload = await response.json();
+
+        if (!response.ok || !payload.success) {
+
+          throw new Error(
+            payload.error ||
+            "Shipping quote could not be calculated."
+          );
+        }
+
+        const companies =
+          payload.quote?.data?.available_courier_companies || [];
+
+        const valid = companies
+
+          .map(c => ({
+
+            name: c.courier_name || "Courier",
+
+            rate: Number(c.rate ?? c.freight_charge),
+
+            days: c.estimated_delivery_days || ""
+
+          }))
+
+          .filter(c => Number.isFinite(c.rate))
+
+          .sort((a, b) => a.rate - b.rate);
+
+
+        if (!valid.length) {
+
+          throw new Error(
+            "Shiprocket returned no available courier rate for this PIN and weight."
+          );
+        }
+
+
+        const cheapest = valid[0];
+
+        lastShippingQuote = {
+          pin,
+          weightGrams,
+          shipping: cheapest.rate
+        };
+
+        const subtotal = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+
+
+        resultBox.innerHTML = `
+
+          <strong>Available prepaid courier</strong><br>
+
+          ${cheapest.name}<br>
+
+          Shipping charge:
+          <strong>${money(cheapest.rate)}</strong>
+
+          ${cheapest.days
+            ? `<br>Estimated delivery: ${cheapest.days} days`
+            : ""
+          }
+
+        `;
+
+        resultBox.style.display = "block";
+
+        document.getElementById("grand-total").textContent =
+          money(subtotal + cheapest.rate);
+
+        status.textContent =
+          `Quote calculated for PIN ${pin} and ${weightGrams} g total product weight.`;
+
+
+      } catch (error) {
+
+        lastShippingQuote = null;
+
+        status.textContent = error.message;
+
+        document.getElementById("grand-total").textContent = "—";
+
+      } finally {
+
+        button.disabled = false;
+
+        button.textContent = "CALCULATE SHIPPING";
+
+      }
+    }
+
+
+    // Open Cart
+
     function openCart() {
-      document.getElementById("cart-overlay").classList.add("open");
+
+      document.getElementById("cart-overlay")
+        .classList.add("open");
+
       document.body.style.overflow = "hidden";
     }
 
+
+    // Close Cart
+
     function closeCart() {
-      document.getElementById("cart-overlay").classList.remove("open");
+
+      document.getElementById("cart-overlay")
+        .classList.remove("open");
+
       document.body.style.overflow = "";
     }
 
+
+    // Close Cart On Overlay Click
+
     function overlayClick(event) {
-      if (event.target.id === "cart-overlay") closeCart();
+
+      if (event.target.id === "cart-overlay") {
+        closeCart();
+      }
     }
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Initialize Website
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
     renderProducts();
+
     updateCart();
+
   </script>
 
 </body>
