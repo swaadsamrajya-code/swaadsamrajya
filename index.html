@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -237,6 +236,7 @@
     }
 
     .section-heading { text-align: center; margin-bottom: 40px; }
+
     .section-heading .eyebrow { margin-bottom: 9px; }
 
     .section-heading h2 {
@@ -406,32 +406,6 @@
 
     .add-button:hover { background: #78243a; }
 
-    /* Coming Soon Products */
-    .coming-soon-tag {
-      background: #8a642e;
-      color: #fff4d8;
-    }
-
-    .coming-soon-card {
-      opacity: .96;
-    }
-
-    .coming-soon-card .product-image {
-      background: linear-gradient(145deg,#e6d5b8,#f7eedc);
-    }
-
-    .coming-soon-label {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 9px 13px;
-      border: 1px solid #c9a96d;
-      color: #79551f;
-      background: #fbf2df;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-    }
-
     .story {
       background: var(--wine);
       color: white;
@@ -504,7 +478,7 @@
     .footer p { font-size: 11px; margin-top: 8px; }
     .footer .copyright { margin-top: 25px; color: #9d887b; font-size: 10px; }
 
-    /* Shopping Cart */
+    /* Shopping cart */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -574,52 +548,57 @@
     }
 
     .cart-shipping { margin-top: 20px; }
-
     .cart-shipping label {
-      display: block;
-      margin: 18px 0 7px;
-      color: var(--wine);
-      font-size: 12px;
-      font-weight: 700;
+      display: block; margin: 18px 0 7px; color: var(--wine);
+      font-size: 12px; font-weight: 700;
     }
 
     .cart-shipping input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d9c9ad;
-      background: white;
-      color: var(--ink);
-      border-radius: 3px;
-      font: inherit;
-      font-size: 13px;
+      width: 100%; padding: 12px; border: 1px solid #d9c9ad;
+      background: white; color: var(--ink); border-radius: 3px;
+      font: inherit; font-size: 13px;
     }
 
     .shipping-button {
-      width: 100%;
-      margin-top: 10px;
-      padding: 13px;
-      background: var(--wine);
-      color: var(--gold-light);
-      border: 1px solid var(--wine);
-      border-radius: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      width: 100%; margin-top: 10px; padding: 13px;
+      background: var(--wine); color: var(--gold-light);
+      border: 1px solid var(--wine); border-radius: 3px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
     }
 
     .shipping-button:disabled { opacity: .6; cursor: wait; }
     .shipping-status { margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 
     .shipping-result {
-      margin-top: 10px;
-      padding: 12px;
-      background: #f0e5d2;
-      color: var(--wine);
-      font-size: 12px;
-      line-height: 1.6;
+      margin-top: 10px; padding: 12px; background: #f0e5d2;
+      color: var(--wine); font-size: 12px; line-height: 1.6;
     }
 
     .grand-total { border-top: 1px solid #e0d2bb; padding-top: 14px; }
+    .address-form { display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid #e0d2bb; }
+    .address-form h3 { font-family: var(--serif); color: var(--wine); font-size: 25px; margin-bottom: 12px; }
+    .address-form label { display:block; margin: 12px 0 6px; color:var(--wine); font-size:12px; font-weight:700; }
+
+    .address-form input, .address-form textarea, .address-form select {
+      width:100%; padding:11px; border:1px solid #d9c9ad;
+      background:#fff; color:var(--ink); border-radius:3px;
+      font:inherit; font-size:13px;
+    }
+
+    .address-form textarea { min-height:75px; resize:vertical; }
+
+    .address-form .address-submit {
+      width:100%; margin-top:14px; padding:13px;
+      background:var(--wine); color:var(--gold-light);
+      border:1px solid var(--wine); border-radius:3px;
+      font-size:11px; font-weight:700; letter-spacing:1px;
+    }
+
+    .order-review {
+      display:none; margin-top:14px; padding:13px;
+      background:#f0e5d2; color:var(--wine);
+      font-size:12px; line-height:1.7; overflow-wrap:anywhere;
+    }
 
     @media(max-width:850px) {
       .nav { gap: 14px; }
@@ -744,13 +723,11 @@
           <h3>Haldi Powder</h3>
           <p>100 g & 250 g</p>
         </a>
-
         <a class="category" href="#products" onclick="filterProducts('chilli')">
           <div class="category-icon">🌶️</div>
           <h3>Mirchi Powder</h3>
           <p>100 g & 250 g</p>
         </a>
-
         <a class="category" href="#products" onclick="filterProducts('coriander')">
           <div class="category-icon">🌿</div>
           <h3>Dhania Powder</h3>
@@ -773,7 +750,6 @@
           <button class="filter-btn" onclick="filterProducts('turmeric',this)">Haldi</button>
           <button class="filter-btn" onclick="filterProducts('chilli',this)">Mirchi</button>
           <button class="filter-btn" onclick="filterProducts('coriander',this)">Dhania</button>
-          <button class="filter-btn" onclick="filterProducts('upcoming',this)">Coming Soon</button>
         </div>
 
         <div class="product-grid" id="product-grid"></div>
@@ -848,7 +824,8 @@
 
           <label for="delivery-pin">Delivery PIN code</label>
           <input id="delivery-pin" type="text" inputmode="numeric" maxlength="6"
-                 placeholder="Enter 6-digit PIN code" autocomplete="postal-code">
+                 placeholder="Enter 6-digit PIN code" autocomplete="postal-code"
+                 oninput="resetShippingIfPinChanged()">
 
           <button class="shipping-button" id="shipping-button" onclick="calculateShipping()">
             CALCULATE SHIPPING
@@ -866,18 +843,54 @@
           </div>
 
           <div class="cart-note">
-            Prepaid orders only. Shipping is an estimate based on product weight.
-            Final courier charges may change after packing weight and parcel dimensions
-            are confirmed. Online payment is not connected yet.
+            Fixed shipping charge: ₹70 per order. PIN entry is checked for 6-digit format only;
+            courier serviceability is not verified. Online payment and order submission are not connected yet.
           </div>
+
+          <form id="address-form" class="address-form" onsubmit="reviewOrder(event)">
+            <h3>Delivery Address</h3>
+
+            <label for="customer-name">Full Name</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name"
+                   required maxlength="80" placeholder="Enter your full name">
+
+            <label for="customer-phone">Mobile Number</label>
+            <input id="customer-phone" name="phone" type="tel" inputmode="numeric"
+                   autocomplete="tel" required maxlength="10"
+                   pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+
+            <label for="customer-address">House / Street / Area</label>
+            <textarea id="customer-address" name="address" autocomplete="street-address"
+                      required maxlength="250" placeholder="House number, street, area"></textarea>
+
+            <label for="customer-landmark">Landmark (optional)</label>
+            <input id="customer-landmark" name="landmark" type="text"
+                   maxlength="100" placeholder="Nearby landmark">
+
+            <label for="customer-city">City</label>
+            <input id="customer-city" name="city" type="text"
+                   autocomplete="address-level2" required maxlength="80" placeholder="City">
+
+            <label for="customer-state">State</label>
+            <input id="customer-state" name="state" type="text"
+                   autocomplete="address-level1" required maxlength="80" placeholder="State">
+
+            <label for="customer-address-pin">PIN Code</label>
+            <input id="customer-address-pin" name="pin" type="text"
+                   inputmode="numeric" autocomplete="postal-code" required readonly>
+
+            <button class="address-submit" type="submit">REVIEW ORDER DETAILS</button>
+          </form>
+
+          <div id="order-review" class="order-review" aria-live="polite"></div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // 6 Active Products + 5 Coming Soon Products
-
+    // Six active SKUs: three products, each in 100 g and 250 g packs.
+    // Prices are the user-confirmed selling prices.
     const products = [
       {
         id: 1,
@@ -950,180 +963,61 @@
         weight: "250 g",
         emoji: "🌿",
         tag: "250 G"
-      },
-
-      // Coming Soon Products
-      // इन products में price, weight और cart functionality नहीं है।
-
-      {
-        id: 7,
-        name: "Garam Masala",
-        hindi: "गरम मसाला",
-        category: "upcoming",
-        description: "A fragrant blend of traditional Indian spices.",
-        emoji: "🫚",
-        tag: "COMING SOON",
-        comingSoon: true
-      },
-      {
-        id: 8,
-        name: "Khada Masala",
-        hindi: "खड़ा मसाला",
-        category: "upcoming",
-        description: "Whole spices to bring depth and aroma to your cooking.",
-        emoji: "🌿",
-        tag: "COMING SOON",
-        comingSoon: true
-      },
-      {
-        id: 9,
-        name: "Chaat Masala",
-        hindi: "चाट मसाला",
-        category: "upcoming",
-        description: "A tangy spice blend for your favourite snacks.",
-        emoji: "🍋",
-        tag: "COMING SOON",
-        comingSoon: true
-      },
-      {
-        id: 10,
-        name: "Pav Bhaji Masala",
-        hindi: "पाव भाजी मसाला",
-        category: "upcoming",
-        description: "A flavourful blend for Mumbai-style pav bhaji.",
-        emoji: "🍲",
-        tag: "COMING SOON",
-        comingSoon: true
-      },
-      {
-        id: 11,
-        name: "Sabzi Masala",
-        hindi: "सब्जी मसाला",
-        category: "upcoming",
-        description: "An everyday blend made for delicious Indian sabzi.",
-        emoji: "🥘",
-        tag: "COMING SOON",
-        comingSoon: true
       }
     ];
 
-    // Existing Shiprocket Worker URL
-    const SHIPPING_WORKER_URL =
-      "https://lingering-shape-bfa8.swaadsamrajya.workers.dev/quote";
+    // Shipping is currently fixed. Replace this calculation with Shiprocket later.
+    const SHIPPING_CONFIG = {
+      mode: "fixed",
+      fixedCharge: 70,
+      pickupPin: "487661"
+    };
+
+    const WHATSAPP_NUMBER = "919131120434";
+    const SHIPPING_CHARGE = SHIPPING_CONFIG.fixedCharge;
 
     let cart = [];
     let currentFilter = "all";
     let lastShippingQuote = null;
 
-    const money = amount =>
-      "₹" + Number(amount).toLocaleString("en-IN");
-
-
-    // Render Products
+    const money = amount => "₹" + Number(amount).toLocaleString("en-IN");
 
     function renderProducts() {
       const grid = document.getElementById("product-grid");
 
       const visibleProducts = products.filter(product =>
-        currentFilter === "all" ||
-        product.category === currentFilter
+        currentFilter === "all" || product.category === currentFilter
       );
 
-      grid.innerHTML = visibleProducts.map(product => {
+      grid.innerHTML = visibleProducts.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-tag">${product.tag}</span>
+            <div class="product-placeholder">${product.emoji}</div>
+          </div>
 
-        // Coming Soon Product Card
-        if (product.comingSoon) {
-          return `
-            <article class="product-card coming-soon-card">
+          <div class="product-info">
+            <div class="product-category">PURE POWDER SPICE</div>
+            <h3>${product.hindi}</h3>
+            <p>${product.description}</p>
 
-              <div class="product-image">
-                <span class="product-tag coming-soon-tag">
-                  ${product.tag}
-                </span>
-
-                <div class="product-placeholder">
-                  ${product.emoji}
-                </div>
+            <div class="product-bottom">
+              <div>
+                <div class="price">${money(product.price)}</div>
+                <small style="color:#8c7b69">${product.weight}</small>
               </div>
 
-              <div class="product-info">
-
-                <div class="product-category">
-                  UPCOMING SPICE
-                </div>
-
-                <h3>${product.hindi}</h3>
-
-                <p>${product.description}</p>
-
-                <div class="coming-soon-label">
-                  COMING SOON
-                </div>
-
-              </div>
-            </article>
-          `;
-        }
-
-        // Active Product Card
-        return `
-          <article class="product-card">
-
-            <div class="product-image">
-
-              <span class="product-tag">
-                ${product.tag}
-              </span>
-
-              <div class="product-placeholder">
-                ${product.emoji}
-              </div>
-
+              <button class="add-button" onclick="addToCart(${product.id})">
+                ADD TO BAG +
+              </button>
             </div>
-
-            <div class="product-info">
-
-              <div class="product-category">
-                PURE POWDER SPICE
-              </div>
-
-              <h3>${product.hindi}</h3>
-
-              <p>${product.description}</p>
-
-              <div class="product-bottom">
-
-                <div>
-                  <div class="price">
-                    ${money(product.price)}
-                  </div>
-
-                  <small style="color:#8c7b69">
-                    ${product.weight}
-                  </small>
-                </div>
-
-                <button class="add-button"
-                  onclick="addToCart(${product.id})">
-                  ADD TO BAG +
-                </button>
-
-              </div>
-
-            </div>
-          </article>
-        `;
-
-      }).join("");
+          </div>
+        </article>
+      `).join("");
     }
 
-
-    // Product Filters
-
     function filterProducts(category, button) {
-
       currentFilter = category;
-
       renderProducts();
 
       document.querySelectorAll(".filter-btn").forEach(btn =>
@@ -1133,35 +1027,23 @@
       if (button) {
         button.classList.add("active");
       } else {
-
         document.querySelectorAll(".filter-btn").forEach(btn => {
-
           const label = btn.textContent.toLowerCase();
 
           if (
             (category === "all" && label.includes("all")) ||
             (category === "turmeric" && label.includes("haldi")) ||
             (category === "chilli" && label.includes("mirchi")) ||
-            (category === "coriander" && label.includes("dhania")) ||
-            (category === "upcoming" && label.includes("coming soon"))
+            (category === "coriander" && label.includes("dhania"))
           ) {
             btn.classList.add("active");
           }
-
         });
       }
     }
 
-
-    // Add To Cart
-
     function addToCart(id) {
-
       const product = products.find(item => item.id === id);
-
-      // Coming Soon products cannot be added
-      if (!product || product.comingSoon) return;
-
       const existing = cart.find(item => item.id === id);
 
       if (existing) {
@@ -1171,29 +1053,17 @@
       }
 
       lastShippingQuote = null;
-
       updateCart();
     }
-
-
-    // Remove From Cart
 
     function removeFromCart(id) {
-
       cart = cart.filter(item => item.id !== id);
-
       lastShippingQuote = null;
-
       updateCart();
     }
 
-
-    // Change Quantity
-
     function changeQuantity(id, delta) {
-
       const item = cart.find(product => product.id === id);
-
       if (!item) return;
 
       item.quantity += delta;
@@ -1203,42 +1073,23 @@
       }
 
       lastShippingQuote = null;
-
       updateCart();
     }
 
-
-    // Calculate Total Product Weight
-
     function getCartWeightGrams() {
-
       return cart.reduce(
         (sum, item) => sum + item.weightGrams * item.quantity,
         0
       );
     }
 
-
-    // Update Shopping Cart
-
     function updateCart() {
-
-      const count = cart.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-      );
-
-      const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      );
-
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
       const totalWeight = getCartWeightGrams();
 
       document.getElementById("cart-count").textContent = count;
-
-      document.getElementById("cart-total").textContent =
-        money(total);
+      document.getElementById("cart-total").textContent = money(total);
 
       document.getElementById("cart-weight").textContent =
         totalWeight >= 1000
@@ -1246,294 +1097,275 @@
           : totalWeight + " g";
 
       const items = document.getElementById("cart-items");
-
       const summary = document.getElementById("cart-summary");
 
-
-      // Empty Cart
-
       if (cart.length === 0) {
-
         items.innerHTML = `
           <div class="empty-cart">
-
             <span>🛍️</span>
-
             Your shopping bag is empty.
-
-            <p style="margin-top:8px">
-              Explore our collection and add your favourites.
-            </p>
-
+            <p style="margin-top:8px">Explore our collection and add your favourites.</p>
           </div>
         `;
 
         summary.style.display = "none";
-
-        document.getElementById("shipping-result").style.display =
-          "none";
+        document.getElementById("shipping-result").style.display = "none";
 
         document.getElementById("shipping-status").textContent =
           "Add products and enter your delivery PIN to calculate shipping.";
 
         document.getElementById("grand-total").textContent = "—";
-
+        document.getElementById("address-form").style.display = "none";
+        document.getElementById("order-review").style.display = "none";
         return;
       }
-
-
-      // Cart With Products
 
       summary.style.display = "block";
 
       items.innerHTML = cart.map(item => `
         <div class="cart-item">
-
           <div>
-
-            <h4>
-              ${item.hindi} · ${item.weight}
-            </h4>
-
-            <p>
-              ${money(item.price)} each
-            </p>
-
-            <p>
-              Quantity: ${item.quantity}
-              · Line total: ${money(item.price * item.quantity)}
-            </p>
+            <h4>${item.hindi} · ${item.weight}</h4>
+            <p>${money(item.price)} each</p>
+            <p>Quantity: ${item.quantity} · Line total: ${money(item.price * item.quantity)}</p>
 
             <div class="quantity-controls">
-
-              <button
-                aria-label="Decrease quantity"
-                onclick="changeQuantity(${item.id},-1)">
-                −
-              </button>
-
+              <button aria-label="Decrease quantity"
+                      onclick="changeQuantity(${item.id},-1)">−</button>
               <span>${item.quantity}</span>
-
-              <button
-                aria-label="Increase quantity"
-                onclick="changeQuantity(${item.id},1)">
-                +
-              </button>
-
+              <button aria-label="Increase quantity"
+                      onclick="changeQuantity(${item.id},1)">+</button>
             </div>
-
           </div>
 
-          <button onclick="removeFromCart(${item.id})">
-            REMOVE
-          </button>
-
+          <button onclick="removeFromCart(${item.id})">REMOVE</button>
         </div>
       `).join("");
 
-
-      document.getElementById("shipping-result").style.display =
-        "none";
+      document.getElementById("shipping-result").style.display = "none";
 
       document.getElementById("shipping-status").textContent =
-        "Enter the delivery PIN and calculate shipping. Product weight is calculated from the cart.";
+        "Enter the delivery PIN and calculate the fixed ₹70 shipping charge.";
 
       document.getElementById("grand-total").textContent = "—";
+      document.getElementById("address-form").style.display = "none";
+      document.getElementById("order-review").style.display = "none";
     }
 
+    function resetShippingIfPinChanged() {
+      lastShippingQuote = null;
 
-    // Shiprocket Shipping Quote
+      document.getElementById("shipping-result").style.display = "none";
+      document.getElementById("address-form").style.display = "none";
+      document.getElementById("order-review").style.display = "none";
+      document.getElementById("grand-total").textContent = "—";
 
-    async function calculateShipping() {
+      document.getElementById("shipping-status").textContent =
+        "PIN changed. Calculate shipping again.";
+    }
 
+    function calculateShipping() {
       if (!cart.length) {
         alert("Please add a product to your cart first.");
         return;
       }
 
-      const pin =
-        document.getElementById("delivery-pin").value.trim();
+      const pinInput = document.getElementById("delivery-pin");
+      const pin = pinInput.value.trim();
+      const status = document.getElementById("shipping-status");
+      const resultBox = document.getElementById("shipping-result");
+      const addressForm = document.getElementById("address-form");
+      const reviewBox = document.getElementById("order-review");
 
       if (!/^\d{6}$/.test(pin)) {
-
-        document.getElementById("shipping-status").textContent =
-          "Please enter a valid 6-digit delivery PIN code.";
-
+        status.textContent = "Please enter a valid 6-digit delivery PIN code.";
+        resultBox.style.display = "none";
+        addressForm.style.display = "none";
+        reviewBox.style.display = "none";
+        document.getElementById("grand-total").textContent = "—";
+        lastShippingQuote = null;
         return;
       }
 
-      const weightGrams = getCartWeightGrams();
+      const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
 
-      const button =
-        document.getElementById("shipping-button");
+      const total = subtotal + SHIPPING_CHARGE;
 
-      const status =
-        document.getElementById("shipping-status");
+      lastShippingQuote = {
+        pin,
+        shipping: SHIPPING_CHARGE
+      };
 
-      const resultBox =
-        document.getElementById("shipping-result");
+      resultBox.innerHTML = `
+        <strong>Shipping charge</strong><br>
+        Fixed delivery charge: <strong>${money(SHIPPING_CHARGE)}</strong><br>
+        Delivery PIN: ${pin}
+      `;
 
-      button.disabled = true;
-      button.textContent = "CALCULATING...";
+      resultBox.style.display = "block";
+      document.getElementById("grand-total").textContent = money(total);
+      document.getElementById("customer-address-pin").value = pin;
 
-      resultBox.style.display = "none";
+      addressForm.style.display = "block";
+      reviewBox.style.display = "none";
 
       status.textContent =
-        "Getting a prepaid courier quote from Shiprocket...";
-
-      try {
-
-        const response = await fetch(SHIPPING_WORKER_URL, {
-
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json"
-          },
-
-          body: JSON.stringify({
-            destinationPIN: pin,
-            weightGrams: weightGrams
-          })
-
-        });
-
-        const payload = await response.json();
-
-        if (!response.ok || !payload.success) {
-
-          throw new Error(
-            payload.error ||
-            "Shipping quote could not be calculated."
-          );
-        }
-
-        const companies =
-          payload.quote?.data?.available_courier_companies || [];
-
-        const valid = companies
-
-          .map(c => ({
-
-            name: c.courier_name || "Courier",
-
-            rate: Number(c.rate ?? c.freight_charge),
-
-            days: c.estimated_delivery_days || ""
-
-          }))
-
-          .filter(c => Number.isFinite(c.rate))
-
-          .sort((a, b) => a.rate - b.rate);
-
-
-        if (!valid.length) {
-
-          throw new Error(
-            "Shiprocket returned no available courier rate for this PIN and weight."
-          );
-        }
-
-
-        const cheapest = valid[0];
-
-        lastShippingQuote = {
-          pin,
-          weightGrams,
-          shipping: cheapest.rate
-        };
-
-        const subtotal = cart.reduce(
-          (sum, item) => sum + item.price * item.quantity,
-          0
-        );
-
-
-        resultBox.innerHTML = `
-
-          <strong>Available prepaid courier</strong><br>
-
-          ${cheapest.name}<br>
-
-          Shipping charge:
-          <strong>${money(cheapest.rate)}</strong>
-
-          ${cheapest.days
-            ? `<br>Estimated delivery: ${cheapest.days} days`
-            : ""
-          }
-
-        `;
-
-        resultBox.style.display = "block";
-
-        document.getElementById("grand-total").textContent =
-          money(subtotal + cheapest.rate);
-
-        status.textContent =
-          `Quote calculated for PIN ${pin} and ${weightGrams} g total product weight.`;
-
-
-      } catch (error) {
-
-        lastShippingQuote = null;
-
-        status.textContent = error.message;
-
-        document.getElementById("grand-total").textContent = "—";
-
-      } finally {
-
-        button.disabled = false;
-
-        button.textContent = "CALCULATE SHIPPING";
-
-      }
+        "PIN format accepted. Please enter your delivery address below.";
     }
 
+    function reviewOrder(event) {
+      event.preventDefault();
 
-    // Open Cart
+      if (!lastShippingQuote || !cart.length) {
+        alert("Please calculate shipping again before entering your delivery details.");
+        return;
+      }
+
+      const form = document.getElementById("address-form");
+      if (!form.reportValidity()) return;
+
+      const phone = document.getElementById("customer-phone").value.trim();
+
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      const landmark = document.getElementById("customer-landmark").value.trim();
+      const city = document.getElementById("customer-city").value.trim();
+      const state = document.getElementById("customer-state").value.trim();
+      const pin = document.getElementById("customer-address-pin").value.trim();
+
+      const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      const itemLines = cart.map(item =>
+        `${item.hindi} (${item.weight}) × ${item.quantity} — ${money(item.price * item.quantity)}`
+      ).join("<br>");
+
+      const review = document.getElementById("order-review");
+
+      review.innerHTML = `
+        <strong>Order review</strong><br>
+        ${itemLines}<br>
+        Product subtotal: <strong>${money(subtotal)}</strong><br>
+        Shipping: <strong>${money(SHIPPING_CHARGE)}</strong><br>
+        Grand total: <strong>${money(subtotal + SHIPPING_CHARGE)}</strong><br><br>
+
+        <strong>Deliver to</strong><br>
+        ${name}<br>
+        ${phone}<br>
+        ${address}<br>
+        ${landmark ? landmark + "<br>" : ""}
+        ${city}, ${state} - ${pin}
+
+        <br><br>
+        <strong>Payment:</strong> Prepaid only.
+        Payment instructions will be confirmed on WhatsApp.
+        No COD available.
+
+        <br><br>
+        <button type="button" class="address-submit"
+                onclick="sendOrderToWhatsApp()">
+          PLACE ORDER ON WHATSAPP
+        </button>
+
+        <p style="margin-top:8px;font-size:11px;">
+          WhatsApp will open with your order details.
+          Please press Send there to submit the order.
+          Online payment is not integrated on this website.
+        </p>
+      `;
+
+      review.style.display = "block";
+      review.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function sendOrderToWhatsApp() {
+      if (!lastShippingQuote || !cart.length) {
+        alert("Please review your order again before sending it.");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      const landmark = document.getElementById("customer-landmark").value.trim();
+      const city = document.getElementById("customer-city").value.trim();
+      const state = document.getElementById("customer-state").value.trim();
+      const pin = document.getElementById("customer-address-pin").value.trim();
+
+      const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      const totalWeight = getCartWeightGrams();
+      const orderId = "SS" + Date.now().toString().slice(-8);
+
+      const itemLines = cart.map((item, index) =>
+        `${index + 1}. ${item.hindi} (${item.weight}) x ${item.quantity} = ${money(item.price * item.quantity)}`
+      );
+
+      const message = [
+        "*NEW ORDER — SWAAD SAMRAJYA*",
+        `Order reference: ${orderId}`,
+        "",
+        "*ORDER ITEMS*",
+        ...itemLines,
+        "",
+        `Total product weight: ${
+          totalWeight >= 1000
+            ? (totalWeight / 1000).toFixed(2) + " kg"
+            : totalWeight + " g"
+        }`,
+        `Subtotal: ${money(subtotal)}`,
+        `Shipping: ${money(SHIPPING_CHARGE)}`,
+        `*Grand total: ${money(subtotal + SHIPPING_CHARGE)}*`,
+        "",
+        "*CUSTOMER DETAILS*",
+        `Name: ${name}`,
+        `Mobile: ${phone}`,
+        `Address: ${address}`,
+        ...(landmark ? [`Landmark: ${landmark}`] : []),
+        `City: ${city}`,
+        `State: ${state}`,
+        `PIN: ${pin}`,
+        "",
+        "Payment mode: Prepaid only (payment instructions to be confirmed).",
+        "COD: Not available."
+      ].join("\n");
+
+      const whatsappUrl =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
 
     function openCart() {
-
-      document.getElementById("cart-overlay")
-        .classList.add("open");
-
+      document.getElementById("cart-overlay").classList.add("open");
       document.body.style.overflow = "hidden";
     }
 
-
-    // Close Cart
-
     function closeCart() {
-
-      document.getElementById("cart-overlay")
-        .classList.remove("open");
-
+      document.getElementById("cart-overlay").classList.remove("open");
       document.body.style.overflow = "";
     }
 
-
-    // Close Cart On Overlay Click
-
     function overlayClick(event) {
-
-      if (event.target.id === "cart-overlay") {
-        closeCart();
-      }
+      if (event.target.id === "cart-overlay") closeCart();
     }
 
-
-    // Initialize Website
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
+    document.getElementById("year").textContent = new Date().getFullYear();
     renderProducts();
-
     updateCart();
-
   </script>
 
 </body>
