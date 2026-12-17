@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#390b16">
+  <meta name="description" content="Swaad Samrajya - The Kingdom of Flavours. Discover the richness of authentic Indian spices.">
+  <title>Swaad Samrajya | The Kingdom of Flavours</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wine: #390b16;
+      --wine-light: #641b2b;
+      --gold: #d8b36a;
+      --gold-light: #f2dfad;
+      --cream: #fbf6eb;
+      --ink: #281a16;
+      --muted: #81756a;
+      --white: #fffdf8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", "Noto Sans Devanagari", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .announcement {
+      background: #240710;
+      color: var(--gold-light);
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .header {
+      background: var(--wine);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(216,179,106,.35);
+    }
+
+    .header-inner {
+      max-width: 1250px;
+      min-height: 88px;
+      margin: auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 700;
+      box-shadow: inset 0 0 15px rgba(216,179,106,.15);
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 29px;
+      line-height: 1;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .brand-tagline {
+      font-size: 9px;
+      letter-spacing: 2.4px;
+      margin-top: 6px;
+      color: #e4c98f;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav a { color: #f7ead4; transition: color .2s; }
+    .nav a:hover { color: var(--gold); }
+
+    .cart-button {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      padding: 11px 17px;
+      border-radius: 3px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .cart-button:hover { background: var(--gold); color: var(--wine); }
+
+    .hero {
+      min-height: 590px;
+      background:
+        linear-gradient(90deg, rgba(36,7,16,.96) 0%, rgba(57,11,22,.88) 48%, rgba(57,11,22,.30) 100%),
+        url("https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1900&q=85") center/cover;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 1px solid rgba(216,179,106,.38);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      width: min(1150px, 100%);
+      margin: auto;
+      padding: 90px 65px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: .98;
+      font-weight: 600;
+      color: #fff5df;
+    }
+
+    .hero h1 span { color: var(--gold); font-style: italic; }
+
+    .hero-description {
+      max-width: 460px;
+      margin-top: 25px;
+      color: #e9ddcf;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .gold-button {
+      display: inline-block;
+      margin-top: 34px;
+      background: linear-gradient(135deg, #f1d89e, #c69a4e);
+      color: #35101a;
+      border: 0;
+      padding: 15px 27px;
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .gold-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    }
+
+    .hero-note {
+      display: inline-block;
+      margin-left: 20px;
+      color: #f2dfad;
+      font-size: 12px;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      color: #b58b4e;
+      margin-bottom: 15px;
+      font-size: 17px;
+    }
+
+    .ornament::before, .ornament::after {
+      content: "";
+      width: 55px;
+      height: 1px;
+      background: #c8a363;
+    }
+
+    .section {
+      max-width: 1220px;
+      margin: auto;
+      padding: 85px 28px;
+    }
+
+    .section-heading { text-align: center; margin-bottom: 40px; }
+
+    .section-heading .eyebrow { margin-bottom: 9px; }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 54px);
+      font-weight: 600;
+      color: var(--wine);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .benefits {
+      background: #f0e5d2;
+      border-top: 1px solid #e3d2b6;
+      border-bottom: 1px solid #e3d2b6;
+    }
+
+    .benefit-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 25px 20px;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+      text-align: center;
+    }
+
+    .benefit { padding: 10px; }
+    .benefit strong { display: block; color: var(--wine); font-size: 13px; }
+    .benefit span { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .benefit-icon { font-size: 23px; margin-bottom: 7px; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 17px;
+    }
+
+    .category {
+      min-height: 165px;
+      background: linear-gradient(145deg, #601b2b, #300914);
+      border: 1px solid rgba(196,155,83,.55);
+      color: var(--gold-light);
+      border-radius: 4px;
+      padding: 25px 12px;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 10px 25px rgba(57,11,22,.10);
+    }
+
+    .category:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(57,11,22,.2);
+    }
+
+    .category-icon { font-size: 37px; margin-bottom: 12px; }
+    .category h3 { font-family: var(--serif); font-size: 24px; }
+    .category p { color: #d9c49b; font-size: 10px; margin-top: 5px; }
+
+    .products-section { background: #f5eddf; }
+
+    .filter-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 10px 17px;
+      background: transparent;
+      border: 1px solid #d9c9ad;
+      color: #655348;
+      border-radius: 30px;
+      font-size: 11px;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--wine);
+      color: white;
+      border-color: var(--wine);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid #eadfca;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 30px rgba(55,25,15,.10);
+    }
+
+    .product-image {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: linear-gradient(145deg,#ead8b8,#f8f0df);
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .product-card:hover .product-image img { transform: scale(1.07); }
+
+    .product-placeholder {
+      font-size: 65px;
+      filter: drop-shadow(0 8px 8px rgba(0,0,0,.15));
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--wine);
+      color: var(--gold-light);
+      padding: 6px 9px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-info { padding: 18px; }
+    .product-category { color: #a47c40; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .product-info h3 { font-family: var(--serif); font-size: 25px; color: var(--wine); margin: 7px 0; }
+    .product-info p { color: var(--muted); font-size: 11px; min-height: 32px; line-height: 1.5; }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 17px;
+      gap: 8px;
+    }
+
+    .price { font-size: 17px; font-weight: 700; color: var(--wine); }
+
+    .add-button {
+      background: var(--wine);
+      color: var(--gold-light);
+      border: 1px solid var(--wine);
+      padding: 10px 12px;
+      font-size: 10px;
+      letter-spacing: .7px;
+      border-radius: 2px;
+    }
+
+    .add-button:hover { background: #78243a; }
+
+    .story {
+      background: var(--wine);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story::after {
+      content: "✦";
+      position: absolute;
+      right: 5%;
+      top: 0;
+      font-size: 280px;
+      color: rgba(216,179,106,.06);
+    }
+
+    .story-inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 90px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-emblem {
+      min-height: 300px;
+      border: 1px solid rgba(216,179,106,.55);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #76283b 0%, #390b16 70%);
+      box-shadow: inset 0 0 55px rgba(0,0,0,.25), 0 15px 35px rgba(0,0,0,.15);
+    }
+
+    .story-emblem div { text-align: center; color: var(--gold); }
+    .story-emblem .crown { font-size: 55px; }
+    .story-emblem h3 { font-family: var(--serif); font-size: 43px; }
+    .story-emblem p { font-size: 10px; letter-spacing: 3px; margin-top: 10px; }
+
+    .story-copy .eyebrow { margin-bottom: 12px; }
+    .story-copy h2 { font-family: var(--serif); font-size: 49px; color: var(--gold-light); line-height: 1; }
+    .story-copy p { color: #e1d2c9; line-height: 1.9; font-size: 13px; margin-top: 20px; }
+
+    .contact {
+      text-align: center;
+      background: #f0e5d2;
+      padding: 75px 20px;
+    }
+
+    .contact h2 { font-family: var(--serif); font-size: 45px; color: var(--wine); }
+    .contact p { color: var(--muted); margin-top: 12px; font-size: 13px; }
+
+    .footer {
+      background: #240710;
+      color: #d9c9ad;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      color: var(--gold);
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .footer p { font-size: 11px; margin-top: 8px; }
+    .footer .copyright { margin-top: 25px; color: #9d887b; font-size: 10px; }
+
+    /* Shopping cart */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 40;
+    }
+
+    .cart-overlay.open { display: block; }
+
+    .cart-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(420px,100%);
+      background: var(--cream);
+      padding: 25px;
+      overflow-y: auto;
+      box-shadow: -10px 0 40px rgba(0,0,0,.2);
+    }
+
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e0d2bb;
+      padding-bottom: 18px;
+    }
+
+    .cart-head h2 { font-family: var(--serif); color: var(--wine); font-size: 31px; }
+    .close-cart { border: 0; background: none; font-size: 27px; color: var(--wine); }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 0;
+      border-bottom: 1px solid #e8ddca;
+    }
+
+    .cart-item h4 { color: var(--wine); font-size: 13px; }
+    .cart-item p { color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .cart-item button { background: none; border: 0; color: #a33b43; font-size: 11px; }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      font-weight: 700;
+      color: var(--wine);
+      font-size: 17px;
+    }
+
+    .empty-cart { text-align: center; padding: 45px 5px; color: var(--muted); font-size: 13px; }
+    .empty-cart span { display: block; font-size: 40px; margin-bottom: 12px; }
+
+    .cart-note {
+      background: #f0e5d2;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #6d5948;
+      line-height: 1.6;
+    }
+
+    @media(max-width:850px) {
+      .nav { gap: 14px; }
+      .product-grid { grid-template-columns: repeat(2,1fr); }
+      .categories { grid-template-columns: repeat(2,1fr); }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 75px 40px; }
+      .story-inner { gap: 30px; }
+    }
+
+    @media(max-width:600px) {
+      .announcement { font-size: 9px; letter-spacing: 1px; }
+      .header-inner { min-height: 75px; padding: 10px 15px; }
+      .brand-mark { width: 43px; height: 43px; font-size: 23px; }
+      .brand-name { font-size: 23px; }
+      .brand-tagline { font-size: 7px; letter-spacing: 1.5px; }
+      .nav { display: none; }
+      .cart-button { padding: 10px 12px; }
+      .hero { min-height: 510px; background-position: 60% center; }
+      .hero::before { inset: 9px; }
+      .hero-content { padding: 65px 27px; }
+      .hero h1 { font-size: 58px; }
+      .hero-description { font-size: 13px; }
+      .hero-note { display: block; margin: 15px 0 0; }
+      .benefit-inner { grid-template-columns: 1fr; gap: 4px; }
+      .benefit { padding: 9px; }
+      .section { padding: 65px 17px; }
+      .categories { gap: 10px; }
+      .category { min-height: 145px; padding: 19px 7px; }
+      .category h3 { font-size: 21px; }
+      .product-grid { gap: 11px; }
+      .product-image { height: 145px; }
+      .product-info { padding: 12px; }
+      .product-info h3 { font-size: 21px; }
+      .product-info p { font-size: 10px; }
+      .price { font-size: 14px; }
+      .add-button { padding: 9px 8px; font-size: 9px; }
+      .story-inner { grid-template-columns: 1fr; padding: 65px 20px; }
+      .story-emblem { min-height: 220px; }
+      .story-copy h2 { font-size: 42px; }
+      .contact h2 { font-size: 38px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    THE ROYAL TASTE OF INDIA · THE KINGDOM OF FLAVOURS
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <div class="brand-mark">SS</div>
+        <div>
+          <div class="brand-name">Swaad Samrajya</div>
+          <div class="brand-tagline">The Kingdom of Flavours</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Our Spices</a>
+        <a href="#story">Our Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="cart-button" onclick="openCart()">
+        BAG (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">A Legacy of Flavour & Tradition</div>
+        <h1>Bring Home<br>the <span>Royal</span><br>Taste.</h1>
+        <p class="hero-description">
+          Discover the richness of Indian spices.
+          A world of aroma, colour and unforgettable
+          flavour, crafted to make every meal special.
+        </p>
+        <a href="#products" class="gold-button">Explore Our Spices &nbsp; →</a>
+        <div class="hero-note">स्वाद जो हर रसोई को खास बनाए।</div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit-inner">
+        <div class="benefit">
+          <div class="benefit-icon">✦</div>
+          <strong>THE ART OF INDIAN FLAVOUR</strong>
+          <span>Inspired by India's rich spice heritage</span>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">♛</div>
+          <strong>ROYAL EXPERIENCE</strong>
+          <span>Bringing a special touch to every meal</span>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">❖</div>
+          <strong>MADE FOR YOUR KITCHEN</strong>
+          <span>Discover your favourite flavours</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div class="eyebrow">Explore Our Collection</div>
+        <div class="ornament">✦</div>
+        <h2>A World of Spices</h2>
+        <p>हर स्वाद के लिए, मसालों का एक खास संसार।</p>
+      </div>
+
+      <div class="categories">
+        <a class="category" href="#products" onclick="filterProducts('powder')">
+          <div class="category-icon">🌶️</div>
+          <h3>Powder Spices</h3>
+          <p>THE ESSENTIALS</p>
+        </a>
+        <a class="category" href="#products" onclick="filterProducts('whole')">
+          <div class="category-icon">🌿</div>
+          <h3>Whole Spices</h3>
+          <p>PURE AROMA</p>
+        </a>
+        <a class="category" href="#products" onclick="filterProducts('blend')">
+          <div class="category-icon">🥘</div>
+          <h3>Masala Blends</h3>
+          <p>THE PERFECT MIX</p>
+        </a>
+        <a class="category" href="#products" onclick="filterProducts('all')">
+          <div class="category-icon">👑</div>
+          <h3>All Products</h3>
+          <p>EXPLORE EVERYTHING</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section">
+        <div class="section-heading">
+          <div class="eyebrow">Handpicked for Your Kitchen</div>
+          <div class="ornament">✦</div>
+          <h2>Our Signature Spices</h2>
+          <p>Explore the flavours that bring your dishes to life.</p>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+          <button class="filter-btn" onclick="filterProducts('powder',this)">Powder Spices</button>
+          <button class="filter-btn" onclick="filterProducts('whole',this)">Whole Spices</button>
+          <button class="filter-btn" onclick="filterProducts('blend',this)">Masala Blends</button>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-inner">
+        <div class="story-emblem">
+          <div>
+            <div class="crown">♛</div>
+            <h3>Swaad Samrajya</h3>
+            <p>THE KINGDOM OF FLAVOURS</p>
+          </div>
+        </div>
+
+        <div class="story-copy">
+          <div class="eyebrow">Our Philosophy</div>
+          <h2>Where Every<br>Flavour Tells a Story.</h2>
+          <p>
+            At Swaad Samrajya, we celebrate the timeless
+            richness of Indian cuisine. Our vision is to
+            bring the magic of spices into every kitchen
+            and make everyday cooking a royal experience.
+          </p>
+          <p>
+            From traditional recipes to memorable meals,
+            discover a kingdom where flavour takes centre stage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="eyebrow">Stay Connected</div>
+      <div class="ornament">✦</div>
+      <h2>Let's Make Every Meal Royal.</h2>
+      <p>Discover the world of Swaad Samrajya.</p>
+      <a href="#products" class="gold-button">Discover Our Collection</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">Swaad Samrajya</div>
+    <p>The Kingdom of Flavours</p>
+    <p>Bringing the Royal Taste of India to Your Kitchen.</p>
+    <div class="copyright">
+      © <span id="year"></span> Swaad Samrajya. All Rights Reserved.
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="overlayClick(event)">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h2>Your Shopping Bag</h2>
+        <button class="close-cart" onclick="closeCart()">×</button>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div id="cart-summary" style="display:none">
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <div class="cart-note">
+          This is a preview cart. Online ordering and payment
+          will be activated after the store details and payment
+          system are configured.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DEMO PRODUCTS: actual names, pack sizes and prices will be updated later.
+    const products = [
+      {
+        id: 1,
+        name: "Red Chilli Powder",
+        hindi: "लाल मिर्च पाउडर",
+        category: "powder",
+        description: "A bold and vibrant addition to your cooking.",
+        price: 149,
+        weight: "100 g",
+        emoji: "🌶️",
+        tag: "DEMO"
+      },
+      {
+        id: 2,
+        name: "Turmeric Powder",
+        hindi: "हल्दी पाउडर",
+        category: "powder",
+        description: "A golden touch for everyday recipes.",
+        price: 129,
+        weight: "100 g",
+        emoji: "🌼",
+        tag: "DEMO"
+      },
+      {
+        id: 3,
+        name: "Coriander Powder",
+        hindi: "धनिया पाउडर",
+        category: "powder",
+        description: "A familiar flavour for Indian kitchens.",
+        price: 119,
+        weight: "100 g",
+        emoji: "🌿",
+        tag: "DEMO"
+      },
+      {
+        id: 4,
+        name: "Garam Masala",
+        hindi: "गरम मसाला",
+        category: "blend",
+        description: "A warming blend for rich, flavourful dishes.",
+        price: 179,
+        weight: "100 g",
+        emoji: "🥘",
+        tag: "DEMO"
+      },
+      {
+        id: 5,
+        name: "Cumin Seeds",
+        hindi: "साबुत जीरा",
+        category: "whole",
+        description: "Aromatic whole spice for everyday cooking.",
+        price: 99,
+        weight: "100 g",
+        emoji: "🌱",
+        tag: "DEMO"
+      },
+      {
+        id: 6,
+        name: "Black Pepper",
+        hindi: "काली मिर्च",
+        category: "whole",
+        description: "A distinctive spice with a bold character.",
+        price: 199,
+        weight: "100 g",
+        emoji: "⚫",
+        tag: "DEMO"
+      },
+      {
+        id: 7,
+        name: "Kitchen King Masala",
+        hindi: "किचन किंग मसाला",
+        category: "blend",
+        description: "A versatile blend for a variety of dishes.",
+        price: 169,
+        weight: "100 g",
+        emoji: "👑",
+        tag: "DEMO"
+      },
+      {
+        id: 8,
+        name: "Kashmiri Chilli",
+        hindi: "कश्मीरी मिर्च",
+        category: "powder",
+        description: "A beautiful colour for your favourite recipes.",
+        price: 159,
+        weight: "100 g",
+        emoji: "🌶️",
+        tag: "DEMO"
+      }
+    ];
+
+    let cart = [];
+    let currentFilter = "all";
+
+    const money = amount =>
+      "₹" + amount.toLocaleString("en-IN");
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+
+      const visibleProducts = products.filter(product =>
+        currentFilter === "all" || product.category === currentFilter
+      );
+
+      grid.innerHTML = visibleProducts.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-tag">${product.tag}</span>
+            <div class="product-placeholder">${product.emoji}</div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${product.category} spices</div>
+            <h3>${product.name}</h3>
+            <p>${product.hindi}<br>${product.description}</p>
+            <div class="product-bottom">
+              <div>
+                <div class="price">${money(product.price)}</div>
+                <small style="color:#8c7b69">${product.weight}</small>
+              </div>
+              <button class="add-button" onclick="addToCart(${product.id})">
+                ADD TO BAG +
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterProducts(category, button) {
+      currentFilter = category;
+      renderProducts();
+
+      document.querySelectorAll(".filter-btn").forEach(btn =>
+        btn.classList.remove("active")
+      );
+
+      if (button) button.classList.add("active");
+      else {
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          if (btn.textContent.toLowerCase().includes(category)) {
+            btn.classList.add("active");
+          }
+        });
+      }
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      const existing = cart.find(item => item.id === id);
+
+      if (existing) existing.quantity++;
+      else cart.push({...product, quantity: 1});
+
+      updateCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum,item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = money(total);
+
+      const items = document.getElementById("cart-items");
+      const summary = document.getElementById("cart-summary");
+
+      if (cart.length === 0) {
+        items.innerHTML = `
+          <div class="empty-cart">
+            <span>🛍️</span>
+            Your shopping bag is empty.
+            <p style="margin-top:8px">Explore our collection and add your favourites.</p>
+          </div>
+        `;
+        summary.style.display = "none";
+        return;
+      }
+
+      summary.style.display = "block";
+
+      items.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <h4>${item.name}</h4>
+            <p>${item.weight} · Quantity: ${item.quantity}</p>
+            <p>${money(item.price * item.quantity)}</p>
+          </div>
+          <button onclick="removeFromCart(${item.id})">REMOVE</button>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cart-overlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      document.getElementById("cart-overlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function overlayClick(event) {
+      if (event.target.id === "cart-overlay") closeCart();
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    updateCart();
+  </script>
+
+</body>
+</html>
