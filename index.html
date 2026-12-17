@@ -600,6 +600,23 @@
       font-size:12px; line-height:1.7; overflow-wrap:anywhere;
     }
 
+    .launch-modal {
+      display:none; position:fixed; inset:0; z-index:100;
+      background:rgba(20,5,10,.72); padding:20px;
+      align-items:center; justify-content:center;
+    }
+    .launch-modal.open { display:flex; }
+    .launch-modal-card {
+      width:min(440px,100%); background:var(--cream);
+      border:1px solid var(--gold); padding:35px 28px;
+      text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.35);
+      position:relative;
+    }
+    .launch-modal-card .launch-icon { font-size:38px; color:var(--gold); margin-bottom:12px; }
+    .launch-modal-card h2 { font-family:var(--serif); color:var(--wine); font-size:34px; margin-bottom:12px; }
+    .launch-modal-card p { color:var(--muted); font-size:13px; line-height:1.8; }
+    .launch-modal-card button { margin-top:22px; padding:12px 25px; background:var(--wine); color:var(--gold-light); border:0; letter-spacing:1px; font-size:11px; }
+
     @media(max-width:850px) {
       .nav { gap: 14px; }
       .product-grid { grid-template-columns: repeat(2,1fr); }
@@ -888,6 +905,15 @@
     </div>
   </div>
 
+  <div class="launch-modal" id="launch-modal" role="dialog" aria-modal="true" aria-labelledby="launch-title" onclick="if(event.target.id==='launch-modal') closeLaunchModal()">
+    <div class="launch-modal-card">
+      <div class="launch-icon">✦</div>
+      <h2 id="launch-title">We’re Getting Ready!</h2>
+      <p>Thank you for your interest in Swaad Samrajya. Our online store is not open for orders yet. Our products will be available soon. Please stay tuned!</p>
+      <button type="button" onclick="closeLaunchModal()">GOT IT</button>
+    </div>
+  </div>
+
   <script>
     // Six active SKUs: three products, each in 100 g and 250 g packs.
     // Prices are the user-confirmed selling prices.
@@ -897,6 +923,7 @@
         name: "Turmeric Powder",
         hindi: "हल्दी पाउडर",
         category: "turmeric",
+        image: "assets/Premium Turmeric Powder Packaging.png",
         description: "A golden touch for everyday recipes.",
         price: 100,
         weightGrams: 100,
@@ -909,6 +936,7 @@
         name: "Turmeric Powder",
         hindi: "हल्दी पाउडर",
         category: "turmeric",
+        image: "assets/Premium Turmeric Powder Packaging.png",
         description: "A golden touch for everyday recipes.",
         price: 200,
         weightGrams: 250,
@@ -921,6 +949,7 @@
         name: "Red Chilli Powder",
         hindi: "मिर्ची पाउडर",
         category: "chilli",
+        image: "assets/Anmol Sharma Red Chilli Packaging.png",
         description: "A bold and vibrant addition to your cooking.",
         price: 100,
         weightGrams: 100,
@@ -933,6 +962,7 @@
         name: "Red Chilli Powder",
         hindi: "मिर्ची पाउडर",
         category: "chilli",
+        image: "assets/Anmol Sharma Red Chilli Packaging.png",
         description: "A bold and vibrant addition to your cooking.",
         price: 200,
         weightGrams: 250,
@@ -945,6 +975,7 @@
         name: "Coriander Powder",
         hindi: "धनिया पाउडर",
         category: "coriander",
+        image: "assets/Premium Coriander Powder Packaging.png",
         description: "A familiar flavour for Indian kitchens.",
         price: 80,
         weightGrams: 100,
@@ -957,6 +988,7 @@
         name: "Coriander Powder",
         hindi: "धनिया पाउडर",
         category: "coriander",
+        image: "assets/Premium Coriander Powder Packaging.png",
         description: "A familiar flavour for Indian kitchens.",
         price: 180,
         weightGrams: 250,
@@ -965,6 +997,10 @@
         tag: "250 G"
       }
     ];
+
+    // CHANGE ONLY THIS VALUE WHEN YOU ARE READY TO ACCEPT REAL ORDERS:
+    // "coming_soon" = show launch popup; "live" = enable WhatsApp order flow.
+    const STORE_STATUS = "coming_soon";
 
     // Shipping is currently fixed. Replace this calculation with Shiprocket later.
     const SHIPPING_CONFIG = {
@@ -993,7 +1029,8 @@
         <article class="product-card">
           <div class="product-image">
             <span class="product-tag">${product.tag}</span>
-            <div class="product-placeholder">${product.emoji}</div>
+            <img src="${product.image}" alt="${product.name} ${product.weight} packaging" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="product-placeholder" style="display:none">${product.emoji}</div>
           </div>
 
           <div class="product-info">
@@ -1273,19 +1310,33 @@
 
         <br><br>
         <button type="button" class="address-submit"
-                onclick="sendOrderToWhatsApp()">
-          PLACE ORDER ON WHATSAPP
+                onclick="completeCheckout()">
+          ${STORE_STATUS === "live" ? "PLACE ORDER ON WHATSAPP" : "CONTINUE"}
         </button>
 
         <p style="margin-top:8px;font-size:11px;">
-          WhatsApp will open with your order details.
-          Please press Send there to submit the order.
-          Online payment is not integrated on this website.
+          ${STORE_STATUS === "live"
+            ? "WhatsApp will open with your order details. Please press Send there to submit the order."
+            : "The store is preparing for launch. Orders are not being accepted yet."}
         </p>
       `;
 
       review.style.display = "block";
       review.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function completeCheckout() {
+      if (STORE_STATUS !== "live") {
+        document.getElementById("launch-modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+        return;
+      }
+      sendOrderToWhatsApp();
+    }
+
+    function closeLaunchModal() {
+      document.getElementById("launch-modal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
     function sendOrderToWhatsApp() {
